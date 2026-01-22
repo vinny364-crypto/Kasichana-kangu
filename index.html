@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff4d6d,#ff8fa3);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  color:white;
+  text-align:center;
+  position:relative;
+}
+.heart{position:fixed;bottom:-20px;animation:floatUp 7s linear infinite;font-size:20px;}
+@keyframes floatUp{to{transform:translateY(-110vh);opacity:0;}}
+.container{background:rgba(0,0,0,0.25);padding:30px;border-radius:20px;width:90%;max-width:400px;}
+.hidden{display:none;}
+button{padding:12px 22px;border:none;border-radius:25px;font-size:16px;margin:8px;cursor:pointer;transition:0.3s;}
+button:hover{transform:scale(1.1);}
+.primary{background:#fff;color:#ff4d6d;font-weight:bold;}
+.secondary{background:transparent;border:2px solid white;color:white;}
+.back{font-size:14px;padding:8px 18px;}
+.final-yes{background:#00ff9c;color:#000;font-size:18px;}
+.final-no{background:transparent;border:2px dashed white;color:white;}
+.pulse{animation:pulse 1.2s infinite;}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
+.confetti{position:fixed;width:10px;height:10px;background-color:var(--c);top:0;left:0;opacity:1;animation:fall 4s linear forwards;}
+@keyframes fall{100%{transform:translateY(100vh) rotate(360deg);opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="container" id="p1">
+  <h1>Hey kasichana kangu ❤️</h1>
+  <p>Before I ask you something special…<br>Let’s play a tiny game 😚</p>
+  <button class="primary" onclick="go(1,2)">Start 💕</button>
+</div>
+
+<!-- QUESTION PAGES -->
+<div class="container hidden" id="p2">
+  <h2>Do you love surprises? 😍</h2>
+  <button class="primary" onclick="go(2,3)">Yes 💖</button>
+  <button class="primary" onclick="go(2,3)">Of course 😚</button>
+  <button class="secondary back" onclick="go(2,1)">⬅ Back</button>
+</div>
+
+<div class="container hidden" id="p3">
+  <h2>Do you smile when you think of me? 🥰</h2>
+  <button class="primary" onclick="go(3,4)">Always ❤️</button>
+  <button class="primary" onclick="go(3,4)">I can’t help it 😌</button>
+  <button class="secondary back" onclick="go(3,2)">⬅ Back</button>
+</div>
+
+<div class="container hidden" id="p4">
+  <h2>Are you ready for something special? 😘</h2>
+  <button class="primary" onclick="go(4,5)">Yes 💕</button>
+  <button class="primary" onclick="go(4,5)">Born ready 😎</button>
+  <button class="secondary back" onclick="go(4,3)">⬅ Back</button>
+</div>
+
+<!-- FINAL QUESTION -->
+<div class="container hidden" id="p5">
+  <h2>You’ve passed the game 😌</h2>
+  <h1>Will you be my Valentine? ❤️</h1>
+  <button class="final-yes" onclick="yes()">YES 😍</button>
+  <button class="final-no" onclick="prank()">No 🙈</button>
+  <button class="secondary back" onclick="go(5,4)">⬅ Back</button>
+</div>
+
+<!-- PRANK PAGE -->
+<div class="container hidden" id="prank">
+  <h2>💔 Oh… okay</h2>
+  <p>
+    Aww… I see 😢  
+    Sometimes things don’t go as expected, but that’s okay.  
+    Just know you’re amazing, and I appreciate you more than words can say ❤️
+  </p>
+</div>
+
+<!-- PRANK REVEAL / GOT YOU PAGE -->
+<div class="container hidden" id="reveal">
+  <h1>😂 GOT YOU!</h1>
+  <p>
+    I knew you couldn’t really say no! 😌❤️  
+    You’ve already captured my heart completely, and I wanted to add a little fun before the big question.
+  </p>
+  <p>
+    Your smile, your laughter, and your presence make every moment brighter and more beautiful.  
+    Let’s move on to the real celebration! 🎉
+  </p>
+  <button class="final-yes pulse" onclick="yes()">YES 😍</button>
+  <button class="secondary back" onclick="goRevealBack()">⬅ Back</button>
+</div>
+
+<!-- YES PAGE (Page 6) -->
+<div class="container hidden" id="p6">
+  <h1 class="pulse">❤️❤️❤️</h1>
+  <p style="margin-top:15px;">
+    You just made my heart very happy 😘<br><br>
+    From the moment we met, you’ve brought so much joy, warmth, and laughter into my life.  
+    Every smile, every little gesture, every moment with you has been a treasure I will always cherish.
+  </p>
+  <p>
+    Today, I just want you to know how much you mean to me.  
+    Your love, kindness, and presence make every day brighter and more beautiful.  
+    I feel so lucky to have you in my life, and this little surprise is just a small way to show my appreciation. ❤️
+  </p>
+
+  <!-- NEXT BUTTON -->
+  <button class="primary pulse" onclick="go(6,7)" style="margin-top:15px; font-size:18px;">
+    Next 💖
+  </button>
+
+  <!-- BACK BUTTON -->
+  <button class="secondary back" onclick="go(6,5)">⬅ Back</button>
+</div>
+
+<!-- GUITAR ICON / SONG PAGE -->
+<div class="container hidden" id="p7">
+  <h2>🎸 Click the guitar to see your surprise!</h2>
+  <button id="guitar" class="primary pulse" style="margin-top:15px; font-size:24px;">🎸</button>
+
+  <div id="songMessage" class="hidden" style="margin-top:20px;">
+    <p>🎶 This song is a dedication for you ❤️</p>
+    <button class="primary" onclick="playSong()">Play My Vow – Meddy</button>
+  </div>
+
+  <button class="secondary back" onclick="go(7,6)">⬅ Back</button>
+</div>
+
+<script>
+function go(from,to){
+  hideAll();
+  document.getElementById("p"+to).classList.remove("hidden");
+}
+
+function yes(){
+  hideAll();
+  document.getElementById("p6").classList.remove("hidden");
+  startConfetti();
+}
+
+function prank(){
+  hideAll();
+  document.getElementById("prank").classList.remove("hidden");
+  setTimeout(()=>{
+    hideAll();
+    document.getElementById("reveal").classList.remove("hidden");
+  },2000);
+}
+
+function goRevealBack(){
+  hideAll();
+  document.getElementById("p5").classList.remove("hidden");
+}
+
+function hideAll(){
+  ["p1","p2","p3","p4","p5","p6","p7","prank","reveal"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+/* Guitar icon logic */
+const guitarBtn = document.getElementById("guitar");
+const songMsg = document.getElementById("songMessage");
+if(guitarBtn){
+  guitarBtn.addEventListener("click",()=>{
+    songMsg.classList.remove("hidden");
+    guitarBtn.classList.remove("pulse");
+  });
+}
+
+/* Play song */
+function playSong(){
+  window.open(
+    "https://youtu.be/asZm5gHknmU?si=ylXCaPJGVKpA_H98",
+    "_blank"
+  );
+}
+
+/* Hearts animation */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},400);
+
+/* Confetti animation */
+function startConfetti(){
+  for(let i=0;i<100;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.setProperty('--c',['#ff0','#ff4d6d','#00ff9c','#ff8fa3'][Math.floor(Math.random()*4)]);
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDelay=Math.random()*2+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
